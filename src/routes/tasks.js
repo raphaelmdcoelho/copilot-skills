@@ -2,7 +2,8 @@ const express = require('express');
 const {
   createTask,
   getAllTasks,
-  getTaskById
+  getTaskById,
+  updateTask
 } = require('../services/taskService');
 
 const router = express.Router();
@@ -45,6 +46,42 @@ router.get('/:id', (req, res) => {
   }
 
   return res.json(task);
+});
+
+router.patch('/:id', (req, res) => {
+  const { title, description, status } = req.body;
+
+  if (
+    title === undefined &&
+    description === undefined &&
+    status === undefined
+  ) {
+    return res.status(400).json({ error: 'at least one field is required' });
+  }
+
+  if (title !== undefined && (typeof title !== 'string' || !title.trim())) {
+    return res.status(400).json({ error: 'title must be a non-empty string' });
+  }
+
+  if (description !== undefined && typeof description !== 'string') {
+    return res.status(400).json({ error: 'description must be a string' });
+  }
+
+  if (status !== undefined && !['open', 'done'].includes(status)) {
+    return res.status(400).json({ error: 'status must be open or done' });
+  }
+
+  const updatedTask = updateTask(req.params.id, {
+    title: typeof title === 'string' ? title.trim() : title,
+    description: typeof description === 'string' ? description.trim() : description,
+    status
+  });
+
+  if (!updatedTask) {
+    return res.status(404).json({ error: 'task not found' });
+  }
+
+  return res.json(updatedTask);
 });
 
 module.exports = router;

@@ -24,8 +24,31 @@ function getTaskById(id) {
   return tasks.find((task) => task.id === id);
 }
 
+function updateTask(id, updates) {
+  const task = getTaskById(id);
+
+  if (!task) {
+    return null;
+  }
+
+  if (typeof updates.title === 'string') {
+    task.title = updates.title;
+  }
+
+  if (typeof updates.description === 'string') {
+    task.description = updates.description;
+  }
+
+  if (typeof updates.status === 'string') {
+    task.status = updates.status;
+  }
+
+  return task;
+}
+
 module.exports = {
   createTask,
   getAllTasks,
-  getTaskById
+  getTaskById,
+  updateTask
 };
