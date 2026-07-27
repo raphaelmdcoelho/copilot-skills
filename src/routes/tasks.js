@@ -13,7 +13,10 @@ router.get('/', (req, res) => {
   const { status } = req.query;
 
   if (status) {
-    const filteredTasks = getAllTasks().filter((task) => task.status === status);
+    const normalizedStatus = String(status).toLowerCase();
+    const filteredTasks = getAllTasks().filter(
+      (task) => task.status.toLowerCase() === normalizedStatus
+    );
     return res.json(filteredTasks);
   }
 
