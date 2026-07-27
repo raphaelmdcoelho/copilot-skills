@@ -57,10 +57,15 @@ function deleteTask(id) {
   return true;
 }
 
+function clearTasks() {
+  tasks.length = 0;
+}
+
 module.exports = {
   createTask,
   getAllTasks,
   getTaskById,
   updateTask,
-  deleteTask
+  deleteTask,
+  clearTasks
 };
