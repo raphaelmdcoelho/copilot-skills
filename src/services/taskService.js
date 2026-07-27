@@ -1,11 +1,11 @@
-const { randomUUID } = require('crypto');
+const { v4: uuidv4 } = require('uuid');
 
 const tasks = [];
 
 function createTask({ title, description }) {
   const timestamp = new Date().toISOString();
   const task = {
-    id: randomUUID(),
+    id: uuidv4(),
     title,
     description,
     status: 'open',
