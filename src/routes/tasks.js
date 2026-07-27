@@ -38,8 +38,13 @@ router.post('/', (req, res) => {
 });
 
 router.get('/:id', (req, res) => {
-  const { id, title, description, status, createdAt } = getTaskById(req.params.id);
-  return res.json({ id, title, description, status, createdAt });
+  const task = getTaskById(req.params.id);
+
+  if (!task) {
+    return res.status(404).json({ error: 'task not found' });
+  }
+
+  return res.json(task);
 });
 
 module.exports = router;
