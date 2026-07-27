@@ -20,7 +20,12 @@ function getAllTasks() {
   return tasks;
 }
 
+function getTaskById(id) {
+  return tasks.find((task) => task.id === id);
+}
+
 module.exports = {
   createTask,
-  getAllTasks
+  getAllTasks,
+  getTaskById
 };

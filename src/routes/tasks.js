@@ -1,5 +1,9 @@
 const express = require('express');
-const { createTask, getAllTasks } = require('../services/taskService');
+const {
+  createTask,
+  getAllTasks,
+  getTaskById
+} = require('../services/taskService');
 
 const router = express.Router();
 
@@ -31,6 +35,11 @@ router.post('/', (req, res) => {
   });
 
   return res.status(201).json(task);
+});
+
+router.get('/:id', (req, res) => {
+  const { id, title, description, status, createdAt } = getTaskById(req.params.id);
+  return res.json({ id, title, description, status, createdAt });
 });
 
 module.exports = router;
