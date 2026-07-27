@@ -9,7 +9,8 @@ function createTask({ title, description }) {
     title,
     description,
     status: 'open',
-    createdAt: timestamp
+    createdAt: timestamp,
+    updatedAt: timestamp
   };
 
   tasks.push(task);
@@ -42,6 +43,8 @@ function updateTask(id, updates) {
   if (typeof updates.status === 'string') {
     task.status = updates.status;
   }
+
+  task.updatedAt = new Date().toISOString();
 
   return task;
 }
