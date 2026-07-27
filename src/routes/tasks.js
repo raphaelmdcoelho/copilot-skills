@@ -1,5 +1,5 @@
 const express = require('express');
-const { getAllTasks } = require('../services/taskService');
+const { createTask, getAllTasks } = require('../services/taskService');
 
 const router = express.Router();
 
@@ -12,6 +12,25 @@ router.get('/', (req, res) => {
   }
 
   return res.json(getAllTasks());
+});
+
+router.post('/', (req, res) => {
+  const { title, description = '' } = req.body;
+
+  if (!title || typeof title !== 'string' || !title.trim()) {
+    return res.status(400).json({ error: 'title is required' });
+  }
+
+  if (typeof description !== 'string') {
+    return res.status(400).json({ error: 'description must be a string' });
+  }
+
+  const task = createTask({
+    title: title.trim(),
+    description: description.trim()
+  });
+
+  return res.status(201).json(task);
 });
 
 module.exports = router;
