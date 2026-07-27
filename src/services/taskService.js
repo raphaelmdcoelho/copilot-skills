@@ -46,9 +46,21 @@ function updateTask(id, updates) {
   return task;
 }
 
+function deleteTask(id) {
+  const index = tasks.findIndex((task) => task.id === id);
+
+  if (index === -1) {
+    return false;
+  }
+
+  tasks.splice(index, 1);
+  return true;
+}
+
 module.exports = {
   createTask,
   getAllTasks,
   getTaskById,
-  updateTask
+  updateTask,
+  deleteTask
 };

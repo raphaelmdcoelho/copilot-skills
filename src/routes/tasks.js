@@ -3,7 +3,8 @@ const {
   createTask,
   getAllTasks,
   getTaskById,
-  updateTask
+  updateTask,
+  deleteTask
 } = require('../services/taskService');
 
 const router = express.Router();
@@ -82,6 +83,16 @@ router.patch('/:id', (req, res) => {
   }
 
   return res.json(updatedTask);
+});
+
+router.delete('/:id', (req, res) => {
+  const deleted = deleteTask(req.params.id);
+
+  if (!deleted) {
+    return res.status(404).json({ error: 'task not found' });
+  }
+
+  return res.status(204).send();
 });
 
 module.exports = router;
